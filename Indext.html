@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Drishti!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0b2e, #4a154b, #9d174d, #f43f5e);
+      background-size: 300% 300%;
+      animation: bgShift 10s ease infinite;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 28px;
+      padding: 40px 28px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8) translateY(25px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .cake {
+      font-size: 4.2rem;
+      display: inline-block;
+      animation: bounceCake 2s ease-in-out infinite;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+    }
+
+    @keyframes bounceCake {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fff, #fde047, #fbcfe8, #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #fdf2f8;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #fb7185, #f59e0b);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(244, 63, 94, 0.6);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .wish-note {
+      margin-top: 18px;
+      min-height: 24px;
+      font-size: 0.98rem;
+      color: #fef08a;
+      font-weight: 500;
+    }
+
+    .particle {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 5;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Special Celebration</div>
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday, Drishti!</h1>
+    <p>
+      May your day be filled with endless smiles, warm moments, and every happiness you wish for. Here is to another wonderful year ahead! ✨💖
+    </p>
+    <button class="btn" onclick="celebrate()">🎉 Celebrate More</button>
+    <div class="wish-note" id="wishNote"></div>
+  </div>
+
+  <script>
+    const emojis = ["🎉", "🎈", "✨", "💖", "🌸", "🥳", "🎁", "⭐"];
+    const messages = [
+      "Wishing you joy, laughter, and success every single day! 🌟",
+      "Have the sweetest birthday celebration ever, Drishti! 🧁🎈",
+      "May all your dreams bloom beautifully this year! 🌸✨",
+      "Cheers to good health, big smiles, and unforgettable memories! 🥳💖"
+    ];
+    let msgIndex = 0;
+
+    function spawnBurst(count = 24) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "particle";
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.fontSize = (18 + Math.random() * 20) + "px";
+          const duration = 2.8 + Math.random() * 2.5;
+          el.style.animationDuration = duration + "s";
+          document.body.appendChild(el);
+
+          setTimeout(() => el.remove(), duration * 1000);
+        }, i * 60);
+      }
+    }
+
+    function celebrate() {
+      spawnBurst(30);
+      const note = document.getElementById("wishNote");
+      note.textContent = messages[msgIndex % messages.length];
+      msgIndex++;
+    }
+
+    window.addEventListener("load", () => {
+      spawnBurst(20);
+    });
+  </script>
+</body>
+</html>
