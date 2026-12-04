@@ -98,5 +98,292 @@
       font-size: 42px;
       margin-bottom: 8px;
       display: inline-block;
-      animation: gentleFloat 3.5s infinite
+      animation: gentleFloat 3.5s infinite ease-in-out;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .heartbeat-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: rgba(255, 204, 219, 0.85);
+      margin-bottom: 12px;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: heartBeat 2s infinite ease-in-out;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      45% { transform: scale(0.95); }
+      65% { transform: scale(1.12); }
+    }
+
+    h1 {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      background: linear-gradient(120deg, #ffffff 20%, #ffd6e7 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 24px;
+    }
+
+    .emotion-box {
+      min-height: 128px;
+      background: rgba(15, 8, 22, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 3px solid #ff8fab;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 24px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .emotion-title {
+      font-size: 11px;
+      color: #ffb3c6;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .emotion-message {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: #fff6f9;
+      min-height: 70px;
+    }
+
+    .wish-area {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .candle-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 214, 231, 0.25);
+      color: #ffe5ec;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .candle-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff758f, #c9184a);
+      box-shadow: 0 10px 26px rgba(201, 24, 74, 0.35);
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      transition: all 0.4s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 10px;
+      background: #ff8fab;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="floating-layer" id="floatingLayer"></div>
+
+  <div class="card">
+    <div class="tag">For Someone Special</div>
+    <div class="cake" id="topIcon">🎂</div>
+    <div class="heartbeat-row">
+      <span class="heart-beat">🤍</span>
+      <span>with warmth & quiet care</span>
+    </div>
+    <h1>Happy Birthday, Drishti!</h1>
+    <p class="intro-text">
+      समय र परिस्थिति जस्तोसुकै भए पनि, मनको एउटा कुनामा सधैं शान्ति र सद्भाव बाँकी रहन्छ। आज तिम्रो विशेष दिन हो।
+    </p>
+
+    <div class="emotion-box">
+      <div class="emotion-title" id="emotionTitle">A Little Note</div>
+      <div class="emotion-message" id="emotionMessage">
+        तलको बटन थिच, मनका केही शान्त कुरा बिस्तारै खुल्दै जानेछन्... ✨
+      </div>
+      <div class="wish-area" id="wishArea">
+        <button class="candle-btn" id="candleBtn" onclick="makeWish()">
+          🕯️ Tap to blow the candle & make a wish
+        </button>
+      </div>
+    </div>
+
+    <button class="btn" id="nextBtn" onclick="revealNext()">
+      Open First Note 🤍
+    </button>
+
+    <div class="step-dots" id="stepDots"></div>
+  </div>
+
+  <script>
+    const moments = [
+      {
+        mood: "mood-1",
+        title: "01 • Quiet Sorry & Grace",
+        text: "कहिलेकाहीँ अन्जानमा वा परिस्थितिले गर्दा मन दुख्ने कुराहरू हुन्छन्। त्यसका लागि मनैदेखि सरी—तिमी सधैं शान्त र खुशी रहनु।",
+        emojis: ["🤍", "✨", "🌸"]
+      },
+      {
+        mood: "mood-2",
+        title: "02 • Pure Wish",
+        text: "अतीतका कतिपय कुराहरू जस्ता भए पनि, तिम्रो मुस्कान र अगाडिको बाटो सधैं उज्यालो र सहज बनोस् भन्ने कामना छ।",
+        emojis: ["🌷", "💫", "🕊️"]
+      },
+      {
+        mood: "mood-3",
+        title: "03 • Peace & Strength",
+        text: "जीवनका हरेक मोडमा तिमीले आफ्नो मन सम्हाल्न सक्ने शान्ति र हिम्मत पाइरहू। आफ्नो ख्याल सधैं राख्नू।",
+        emojis: ["🌙", "🤍", "✨"]
+      },
+      {
+        mood: "mood-4",
+        title: "04 • Always Wishing Well",
+        text: "कुनै दबाब वा अपेक्षाबिना—तिमी जहाँ रहे पनि सधैं राम्रो होस् भन्ने मनदेखिको शुभकामना। Happy Birthday, Drishti!",
+        emojis: ["🎂", "💖", "✨"]
+      }
+    ];
+
+    let currentIndex = -1;
+    let typingTimer = null;
+    const dotsContainer = document.getElementById("stepDots");
+
+    moments.forEach(() => {
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dotsContainer.appendChild(dot);
+    });
+
+    function spawnParticles(emojis) {
+      const layer = document.getElementById("floatingLayer");
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "particle";
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = (6 + Math.random() * 88) + "vw";
+          el.style.animationDuration = (4.8 + Math.random() * 2.2) + "s";
+          layer.appendChild(el);
+          setTimeout(() => el.remove(), 7000);
+        }, i * 220);
+      }
+    }
+
+    function typeText(element, text) {
+      clearInterval(typingTimer);
+      element.textContent = "";
+      let idx = 0;
+      typingTimer = setInterval(() => {
+        element.textContent += text.charAt(idx);
+        idx++;
+        if (idx >= text.length) {
+          clearInterval(typingTimer);
+        }
+      }, 22);
+    }
+
+    function revealNext() {
+      currentIndex = (currentIndex + 1) % moments.length;
+      const item = moments[currentIndex];
+
+      document.body.className = item.mood;
+
+      const titleEl = document.getElementById("emotionTitle");
+      const msgEl = document.getElementById("emotionMessage");
+      const btnEl = document.getElementById("nextBtn");
+      const wishArea = document.getElementById("wishArea");
+      const candleBtn = document.getElementById("candleBtn");
+
+      titleEl.textContent = item.title;
+      typeText(msgEl, item.text);
+
+      const dots = document.querySelectorAll(".dot");
+      dots.forEach((d, idx) => {
+        d.classList.toggle("active", idx === currentIndex);
+      });
+
+      if (currentIndex === moments.length - 1) {
+        btnEl.textContent = "Read Again from Start 🤍";
+        wishArea.style.display = "block";
+        candleBtn.textContent = "🕯️ Tap to blow the candle & make a wish";
+        candleBtn.disabled = false;
+      } else {
+        btnEl.textContent = "Continue Reading ✨";
+        wishArea.style.display = "none";
+      }
+
+      spawnParticles(item.emojis);
+    }
+
+    function makeWish() {
+      document.body.className = "mood-wish";
+      const candleBtn = document.getElementById("candleBtn");
+      candleBtn.textContent = "✨ Wish sent into the universe... Happy Birthday!";
+      candleBtn.disabled = true;
+      spawnParticles(["✨", "🤍", "🌟", "🕊️"]);
+    }
+  </script>
+</body>
+</html>
+
     
