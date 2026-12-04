@@ -9,7 +9,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
@@ -17,24 +17,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, #281433, #120918 75%);
+      background: radial-gradient(circle at 50% 15%, #241330 0%, #100817 65%, #08040c 100%);
       color: #fff;
       overflow-x: hidden;
       padding: 20px;
-      transition: background 1.5s ease;
+      transition: background 1.8s ease;
     }
 
-    body.mood-1 {
-      background: radial-gradient(circle at top, #361942, #15091b 75%);
-    }
-    body.mood-2 {
-      background: radial-gradient(circle at top, #421d3a, #190b16 75%);
-    }
-    body.mood-3 {
-      background: radial-gradient(circle at top, #3d2147, #140b1d 75%);
-    }
-    body.mood-4 {
-      background: radial-gradient(circle at top, #2f1f44, #110a1a 75%);
+    body.mood-1 { background: radial-gradient(circle at 50% 15%, #2e173d 0%, #120919 70%); }
+    body.mood-2 { background: radial-gradient(circle at 50% 15%, #381835 0%, #140814 70%); }
+    body.mood-3 { background: radial-gradient(circle at 50% 15%, #2f1b40 0%, #100819 70%); }
+    body.mood-4 { background: radial-gradient(circle at 50% 15%, #281b3d 0%, #0e0715 70%); }
+    body.mood-wish { background: radial-gradient(circle at 50% 20%, #362034 0%, #0c0711 75%); }
+
+    .ambient-glow {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 133, 161, 0.14), transparent 70%);
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(20px);
     }
 
     .floating-layer {
@@ -48,262 +55,48 @@
     .particle {
       position: absolute;
       bottom: -24px;
-      font-size: 18px;
+      font-size: 16px;
       opacity: 0;
-      animation: floatUp 5.5s ease-in forwards;
+      animation: floatUp 6s ease-in forwards;
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(0.85);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(-105vh) scale(1.2);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      20% { opacity: 0.65; }
+      100% { transform: translateY(-105vh) scale(1.15); opacity: 0; }
     }
 
     .card {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 410px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 26px;
-      padding: 34px 24px;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 28px;
+      padding: 36px 24px 30px;
       text-align: center;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .tag {
       display: inline-block;
-      font-size: 11px;
-      letter-spacing: 2px;
+      font-size: 10.5px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: #f3c4da;
-      background: rgba(255, 255, 255, 0.07);
-      padding: 6px 14px;
+      color: #f3c6db;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 15px;
       border-radius: 999px;
       margin-bottom: 18px;
     }
 
     .cake {
-      font-size: 44px;
-      margin-bottom: 10px;
+      font-size: 42px;
+      margin-bottom: 8px;
       display: inline-block;
-      animation: gentlePulse 3.2s infinite ease-in-out;
-    }
-
-    @keyframes gentlePulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 14px;
-      background: linear-gradient(90deg, #fff, #ffd6e7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .intro-text {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 24px;
-    }
-
-    .emotion-box {
-      min-height: 108px;
-      background: rgba(255, 255, 255, 0.05);
-      border-left: 3px solid #ff8fab;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 24px;
-      text-align: left;
-    }
-
-    .emotion-title {
-      font-size: 12px;
-      color: #ffb3c6;
-      letter-spacing: 0.8px;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .emotion-message {
-      font-size: 14.5px;
-      line-height: 1.7;
-      color: #fff5f8;
-      opacity: 1;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    .emotion-message.fade {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    .btn {
-      width: 100%;
-      border: none;
-      outline: none;
-      padding: 14px 20px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #fff;
-      cursor: pointer;
-      background: linear-gradient(135deg, #ff758f, #c9184a);
-      box-shadow: 0 8px 24px rgba(201, 24, 74, 0.38);
-      transition: transform 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .step-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 16px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-      transition: all 0.4s ease;
-    }
-
-    .dot.active {
-      width: 20px;
-      border-radius: 10px;
-      background: #ff8fab;
-    }
-  </style>
-</head>
-<body>
-  <div class="floating-layer" id="floatingLayer"></div>
-
-  <div class="card">
-    <div class="tag">For Someone Special</div>
-    <div class="cake">🎂</div>
-    <h1>Happy Birthday, Drishti!</h1>
-    <p class="intro-text">
-      केही मान्छे जीवनमा यस्ता हुन्छन्, जसको उपस्थिति मात्रैले पनि धेरै कुरा अर्थपूर्ण बन्छ। आज तिम्रो विशेष दिन हो।
-    </p>
-
-    <div class="emotion-box">
-      <div class="emotion-title" id="emotionTitle">A Little Note</div>
-      <div class="emotion-message" id="emotionMessage">
-        तलको बटन थिच, केही मनका कुरा बिस्तारै खुल्दै जानेछन्... ✨
-      </div>
-    </div>
-
-    <button class="btn" id="nextBtn" onclick="revealNext()">
-      Open Next Feeling 🤍
-    </button>
-
-    <div class="step-dots" id="stepDots"></div>
-  </div>
-
-  <script>
-    const moments = [
-      {
-        mood: "mood-1",
-        title: "01 • Gratitude",
-        text: "समय बित्दै जाँदा धेरै कुरा बदलिन्छन्, तर केही मान्छेप्रतिको सम्मान र सम्झना सधैं उस्तै रहन्छ। तिमी सधैं खुशी रहनु।",
-        emojis: ["🤍", "✨", "🌸"]
-      },
-      {
-        mood: "mood-2",
-        title: "02 • Pure Wish",
-        text: "तिम्रो मुस्कान सधैं यस्तै रहोस्। जीवनका हरेक मोडमा तिमीले सोचेका र चाहेका सबै राम्रा कुराहरू पूरा हुँदै जाऊन्।",
-        emojis: ["🌷", "💫", "🕊️"]
-      },
-      {
-        mood: "mood-3",
-        title: "03 • Peace & Strength",
-        text: "कहिलेकाहीँ दिनहरू सजिला नहुन सक्छन्, तर तिमीभित्र हरेक परिस्थिति सम्हाल्न सक्ने शक्ति छ। आफ्नो ख्याल सधैं राख्नू।",
-        emojis: ["🌙", "🤍", "✨"]
-      },
-      {
-        mood: "mood-4",
-        title: "04 • Always Wishing Well",
-        text: "यो सानो पेज केवल एउटा शुभकामना मात्र होइन—तिमी जहाँ रहे पनि सधैं राम्रो होस् भन्ने मनदेखिको प्रार्थना हो। Happy Birthday, Drishti!",
-        emojis: ["🎂", "💖", "✨"]
-      }
-    ];
-
-    let currentIndex = -1;
-    const dotsContainer = document.getElementById("stepDots");
-
-    moments.forEach(() => {
-      const dot = document.createElement("span");
-      dot.className = "dot";
-      dotsContainer.appendChild(dot);
-    });
-
-    function spawnParticles(emojis) {
-      const layer = document.getElementById("floatingLayer");
-      for (let i = 0; i < 8; i++) {
-        setTimeout(() => {
-          const el = document.createElement("div");
-          el.className = "particle";
-          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-          el.style.left = Math.random() * 92 + "vw";
-          el.style.animationDuration = (4.5 + Math.random() * 2) + "s";
-          layer.appendChild(el);
-          setTimeout(() => el.remove(), 6500);
-        }, i * 200);
-      }
-    }
-
-    function revealNext() {
-      currentIndex = (currentIndex + 1) % moments.length;
-      const item = moments[currentIndex];
-
-      document.body.className = item.mood;
-
-      const titleEl = document.getElementById("emotionTitle");
-      const msgEl = document.getElementById("emotionMessage");
-      const btnEl = document.getElementById("nextBtn");
-
-      msgEl.classList.add("fade");
-
-      setTimeout(() => {
-        titleEl.textContent = item.title;
-        msgEl.textContent = item.text;
-        msgEl.classList.remove("fade");
-      }, 260);
-
-      const dots = document.querySelectorAll(".dot");
-      dots.forEach((d, idx) => {
-        d.classList.toggle("active", idx === currentIndex);
-      });
-
-      if (currentIndex === moments.length - 1) {
-        btnEl.textContent = "Read Again from Start 🤍";
-      } else {
-        btnEl.textContent = "Continue Reading ✨";
-      }
-
-      spawnParticles(item.emojis);
-    }
-  </script>
-</body>
-        </html>
-        
+      animation: gentleFloat 3.5s infinite
+    
