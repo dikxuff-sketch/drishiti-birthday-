@@ -17,372 +17,315 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at 50% 15%, #241330 0%, #100817 65%, #08040c 100%);
+      background: radial-gradient(circle at 50% 15%, #23142e 0%, #0f0816 70%);
       color: #fff;
-      overflow-x: hidden;
       padding: 20px;
-      transition: background 1.8s ease;
+      transition: background 1.2s ease;
     }
 
-    body.mood-1 { background: radial-gradient(circle at 50% 15%, #2e173d 0%, #120919 70%); }
-    body.mood-2 { background: radial-gradient(circle at 50% 15%, #381835 0%, #140814 70%); }
-    body.mood-3 { background: radial-gradient(circle at 50% 15%, #2f1b40 0%, #100819 70%); }
-    body.mood-4 { background: radial-gradient(circle at 50% 15%, #281b3d 0%, #0e0715 70%); }
-    body.mood-wish { background: radial-gradient(circle at 50% 20%, #362034 0%, #0c0711 75%); }
-
-    .ambient-glow {
-      position: fixed;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 133, 161, 0.14), transparent 70%);
-      top: 10%;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      z-index: 0;
-      filter: blur(20px);
+    body.cracked-mood {
+      background: radial-gradient(circle at 50% 20%, #2d111b 0%, #0c060b 75%);
     }
 
-    .floating-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .particle {
-      position: absolute;
-      bottom: -24px;
-      font-size: 16px;
-      opacity: 0;
-      animation: floatUp 6s ease-in forwards;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.85); opacity: 0; }
-      20% { opacity: 0.65; }
-      100% { transform: translateY(-105vh) scale(1.15); opacity: 0; }
+    body.clear-mood {
+      background: radial-gradient(circle at 50% 20%, #15292b 0%, #081014 75%);
     }
 
     .card {
-      position: relative;
-      z-index: 2;
       width: 100%;
       max-width: 400px;
-      background: rgba(255, 255, 255, 0.055);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 28px;
-      padding: 36px 24px 30px;
-      text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 10.5px;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: #f3c6db;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 6px 15px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 30px 22px 26px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .cake {
-      font-size: 42px;
-      margin-bottom: 8px;
-      display: inline-block;
-      animation: gentleFloat 3.5s infinite ease-in-out;
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
-    }
-
-    .heartbeat-row {
+    .visual-stage {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 12px;
-      color: rgba(255, 204, 219, 0.85);
-      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .heart-beat {
-      display: inline-block;
-      animation: heartBeat 2s infinite ease-in-out;
+    .pulse-icon {
+      font-size: 46px;
+      animation: softPulse 2.2s infinite ease-in-out;
     }
 
-    @keyframes heartBeat {
+    @keyframes softPulse {
       0%, 100% { transform: scale(1); }
-      25% { transform: scale(1.2); }
-      45% { transform: scale(0.95); }
-      65% { transform: scale(1.12); }
+      50% { transform: scale(1.13); }
+    }
+
+    .mirror-glass {
+      width: 68px;
+      height: 82px;
+      border-radius: 34px 34px 12px 12px;
+      border: 2px solid rgba(220, 245, 255, 0.7);
+      background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(140,210,255,0.08));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .mirror-glass.broken {
+      transform: rotate(-6deg) scale(0.95);
+      border-color: rgba(255, 110, 130, 0.75);
+      filter: contrast(1.1);
     }
 
     h1 {
-      font-size: 27px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      line-height: 1.25;
-      margin-bottom: 12px;
-      background: linear-gradient(120deg, #ffffff 20%, #ffd6e7 85%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 24px;
+      margin-bottom: 8px;
     }
 
-    .intro-text {
-      font-size: 14px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.78);
-      margin-bottom: 24px;
+    .sub {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.55;
+      margin-bottom: 20px;
     }
 
-    .emotion-box {
-      min-height: 128px;
-      background: rgba(15, 8, 22, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+    .note-box {
+      background: rgba(10, 6, 16, 0.45);
       border-left: 3px solid #ff8fab;
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin-bottom: 24px;
+      border-radius: 14px;
+      padding: 16px;
       text-align: left;
+      min-height: 112px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      margin-bottom: 18px;
     }
 
-    .emotion-title {
+    .note-label {
       font-size: 11px;
-      color: #ffb3c6;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
       text-transform: uppercase;
-      font-weight: 600;
+      letter-spacing: 1px;
+      color: #ffb3c6;
+      margin-bottom: 6px;
     }
 
-    .emotion-message {
+    .note-text {
       font-size: 14.5px;
-      line-height: 1.72;
-      color: #fff6f9;
-      min-height: 70px;
+      line-height: 1.65;
+      color: #fff;
     }
 
-    .wish-area {
+    .choice-row {
+      display: none;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .choice-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.96);
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #2ec4b6, #1b7f79);
+    }
+
+    .no-btn {
+      background: linear-gradient(135deg, #e63946, #9b1d26);
+    }
+
+    .reply-box {
       display: none;
       margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: center;
+      text-align: left;
     }
 
-    .candle-btn {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 214, 231, 0.25);
-      color: #ffe5ec;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .candle-btn:hover {
-      background: rgba(255, 255, 255, 0.13);
-    }
-
-    .btn {
+    textarea {
       width: 100%;
-      border: none;
-      outline: none;
-      padding: 14px 20px;
-      border-radius: 999px;
-      font-size: 14.5px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
+      min-height: 68px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
       color: #fff;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      resize: none;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: none;
       background: linear-gradient(135deg, #ff758f, #c9184a);
-      box-shadow: 0 10px 26px rgba(201, 24, 74, 0.35);
-      transition: transform 0.2s ease, opacity 0.3s ease;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .step-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 18px;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      transition: all 0.4s ease;
-    }
-
-    .dot.active {
-      width: 20px;
-      border-radius: 10px;
-      background: #ff8fab;
+    .status-msg {
+      font-size: 12px;
+      color: #ffd6e7;
+      margin-top: 6px;
+      min-height: 16px;
     }
   </style>
 </head>
 <body>
-  <div class="ambient-glow"></div>
-  <div class="floating-layer" id="floatingLayer"></div>
-
   <div class="card">
-    <div class="tag">For Someone Special</div>
-    <div class="cake" id="topIcon">🎂</div>
-    <div class="heartbeat-row">
-      <span class="heart-beat">🤍</span>
-      <span>with warmth & quiet care</span>
+    <div class="visual-stage" id="visualStage">
+      <div class="pulse-icon" id="pulseIcon">💓</div>
     </div>
-    <h1>Happy Birthday, Drishti!</h1>
-    <p class="intro-text">
-      No matter how time or circumstances shift, a quiet corner of goodwill always remains. Today is a special day for you.
-    </p>
 
-    <div class="emotion-box">
-      <div class="emotion-title" id="emotionTitle">A Little Note</div>
-      <div class="emotion-message" id="emotionMessage">
-        Tap the button below to unfold a few calm thoughts... ✨
-      </div>
-      <div class="wish-area" id="wishArea">
-        <button class="candle-btn" id="candleBtn" onclick="makeWish()">
-          🕯️ Tap to blow the candle & make a wish
-        </button>
+    <h1>Happy Birthday, Drishti</h1>
+    <p class="sub">Just a simple, honest note from the heart.</p>
+
+    <div class="note-box">
+      <div class="note-label" id="noteLabel">Step 1 of 3</div>
+      <div class="note-text" id="noteText">
+        Tap below to read a few simple words.
       </div>
     </div>
 
-    <button class="btn" id="nextBtn" onclick="revealNext()">
-      Open First Note 🤍
-    </button>
+    <div class="choice-row" id="choiceRow">
+      <button class="choice-btn yes-btn" onclick="handleMirrorChoice('yes')">Yes 🪞</button>
+      <button class="choice-btn no-btn" onclick="handleMirrorChoice('no')">No 💔</button>
+    </div>
 
-    <div class="step-dots" id="stepDots"></div>
+    <div class="reply-box" id="replyBox">
+      <textarea id="replyInput" placeholder="Write a short reply if you feel like it..."></textarea>
+      <button class="mini-btn" onclick="copyReply()">Copy Reply Text</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <button class="main-btn" id="nextBtn" onclick="nextStep()">Start ✨</button>
   </div>
 
   <script>
-    const moments = [
+    const steps = [
       {
-        mood: "mood-1",
-        title: "01 • Quiet Sorry & Grace",
-        text: "Sometimes things happen that leave hurt, unintentionally or through circumstances. I’m genuinely sorry for that—wishing you lasting peace and happiness.",
-        emojis: ["🤍", "✨", "🌸"]
+        icon: "💓",
+        label: "Honest Sorry",
+        text: "I’m really sorry for how I acted before. I own that mistake, and I won’t repeat that behavior going forward."
       },
       {
-        mood: "mood-2",
-        title: "02 • Pure Wish",
-        text: "Whatever the past held, I hope your smile and the road ahead stay bright, steady, and gentle.",
-        emojis: ["🌷", "💫", "🕊️"]
+        icon: "🌱",
+        label: "No Pressure",
+        text: "You don’t have to explain anything or feel pressured. I just wanted to say sorry genuinely and wish you well."
       },
       {
-        mood: "mood-3",
-        title: "03 • Peace & Strength",
-        text: "At every turn in life, may you always find inner calm and strength. Please keep taking good care of yourself.",
-        emojis: ["🌙", "🤍", "✨"]
-      },
-      {
-        mood: "mood-4",
-        title: "04 • Always Wishing Well",
-        text: "With no pressure or expectations—wherever you are, I sincerely wish you only good things. Happy Birthday, Drishti!",
-        emojis: ["🎂", "💖", "✨"]
+        icon: "🪞",
+        label: "Mirror Check",
+        text: "Remember the mirror? Tap Yes if things feel clear and steady, or No if it still feels broken."
       }
     ];
 
-    let currentIndex = -1;
-    let typingTimer = null;
-    const dotsContainer = document.getElementById("stepDots");
+    let index = -1;
 
-    moments.forEach(() => {
-      const dot = document.createElement("span");
-      dot.className = "dot";
-      dotsContainer.appendChild(dot);
-    });
+    function nextStep() {
+      index++;
+      const stage = document.getElementById("visualStage");
+      const labelEl = document.getElementById("noteLabel");
+      const textEl = document.getElementById("noteText");
+      const nextBtn = document.getElementById("nextBtn");
+      const choiceRow = document.getElementById("choiceRow");
+      const replyBox = document.getElementById("replyBox");
 
-    function spawnParticles(emojis) {
-      const layer = document.getElementById("floatingLayer");
-      for (let i = 0; i < 7; i++) {
-        setTimeout(() => {
-          const el = document.createElement("div");
-          el.className = "particle";
-          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-          el.style.left = (6 + Math.random() * 88) + "vw";
-          el.style.animationDuration = (4.8 + Math.random() * 2.2) + "s";
-          layer.appendChild(el);
-          setTimeout(() => el.remove(), 7000);
-        }, i * 220);
+      if (index >= steps.length) {
+        index = 0;
+        document.body.className = "";
+        choiceRow.style.display = "none";
+        replyBox.style.display = "none";
+        nextBtn.style.display = "block";
       }
-    }
 
-    function typeText(element, text) {
-      clearInterval(typingTimer);
-      element.textContent = "";
-      let idx = 0;
-      typingTimer = setInterval(() => {
-        element.textContent += text.charAt(idx);
-        idx++;
-        if (idx >= text.length) {
-          clearInterval(typingTimer);
-        }
-      }, 22);
-    }
+      const current = steps[index];
+      labelEl.textContent = current.label;
+      textEl.textContent = current.text;
 
-    function revealNext() {
-      currentIndex = (currentIndex + 1) % moments.length;
-      const item = moments[currentIndex];
-
-      document.body.className = item.mood;
-
-      const titleEl = document.getElementById("emotionTitle");
-      const msgEl = document.getElementById("emotionMessage");
-      const btnEl = document.getElementById("nextBtn");
-      const wishArea = document.getElementById("wishArea");
-      const candleBtn = document.getElementById("candleBtn");
-
-      titleEl.textContent = item.title;
-      typeText(msgEl, item.text);
-
-      const dots = document.querySelectorAll(".dot");
-      dots.forEach((d, idx) => {
-        d.classList.toggle("active", idx === currentIndex);
-      });
-
-      if (currentIndex === moments.length - 1) {
-        btnEl.textContent = "Read Again from Start 🤍";
-        wishArea.style.display = "block";
-        candleBtn.textContent = "🕯️ Tap to blow the candle & make a wish";
-        candleBtn.disabled = false;
+      if (index === 2) {
+        stage.innerHTML = `<div class="mirror-glass" id="mirrorGlass">🪞</div>`;
+        choiceRow.style.display = "flex";
+        replyBox.style.display = "block";
+        nextBtn.style.display = "none";
       } else {
-        btnEl.textContent = "Continue Reading ✨";
-        wishArea.style.display = "none";
+        stage.innerHTML = `<div class="pulse-icon" id="pulseIcon">${current.icon}</div>`;
+        choiceRow.style.display = "none";
+        replyBox.style.display = "none";
+        nextBtn.style.display = "block";
+        nextBtn.textContent = index === 1 ? "Go to Mirror 🪞" : "Next ✨";
       }
-
-      spawnParticles(item.emojis);
     }
 
-    function makeWish() {
-      document.body.className = "mood-wish";
-      const candleBtn = document.getElementById("candleBtn");
-      candleBtn.textContent = "✨ Wish sent into the universe... Happy Birthday!";
-      candleBtn.disabled = true;
-      spawnParticles(["✨", "🤍", "🌟", "🕊️"]);
+    function handleMirrorChoice(choice) {
+      const mirror = document.getElementById("mirrorGlass");
+      const textEl = document.getElementById("noteText");
+      if (!mirror) return;
+
+      if (choice === "yes") {
+        document.body.className = "clear-mood";
+        mirror.classList.remove("broken");
+        mirror.textContent = "🪞";
+        textEl.textContent = "Clear reflection. Wishing you calm days, good health, and a really happy birthday, Drishti.";
+      } else {
+        document.body.className = "cracked-mood";
+        mirror.classList.add("broken");
+        mirror.textContent = "💥";
+        textEl.textContent = "Even when the mirror feels cracked, I’m truly sorry for my part—and I still wish you peace ahead.";
+      }
+    }
+
+    function copyReply() {
+      const input = document.getElementById("replyInput");
+      const status = document.getElementById("statusMsg");
+      if (!input.value.trim()) {
+        status.textContent = "Write a short line first.";
+        return;
+      }
+      navigator.clipboard.writeText(input.value.trim()).then(() => {
+        status.textContent = "Copied! You can paste and send it anywhere.";
+      }).catch(() => {
+        status.textContent = "Select and copy the text manually.";
+      });
     }
   </script>
 </body>
-      </html>
+        </html>
   
