@@ -5,341 +5,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday, Drishti</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 50% 15%, #241330 0%, #0f0817 72%);
-      color: #fff;
-      padding: 20px;
-      position: relative;
-      overflow-x: hidden;
-      transition: background 1.2s ease;
+      color: #fff; padding: 20px; position: relative; overflow-x: hidden; transition: background 1.2s ease;
     }
 
-    .bg-scenery {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.22;
-      transition: opacity 1s ease;
-    }
+    .bg-scenery { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.22; transition: opacity 1s ease; }
+    .bg-scenery svg { width: 100%; height: 100%; display: block; }
 
-    .bg-scenery svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    body.mood-birthday {
-      background: radial-gradient(circle at 50% 15%, #3d1839 0%, #140716 74%);
-    }
-
-    body.mood-sorry {
-      background: radial-gradient(circle at 50% 15%, #1b203d 0%, #090b17 74%);
-    }
-
-    body.mood-journey {
-      background: radial-gradient(circle at 50% 15%, #15362e 0%, #071311 74%);
-    }
-
-    body.mood-travel {
-      background: radial-gradient(circle at 50% 20%, #173342 0%, #1d2838 55%, #090e17 100%);
-    }
-
-    body.mood-travel .bg-scenery {
-      opacity: 0.42;
-    }
-
-    body.mood-mirror {
-      background: radial-gradient(circle at 50% 15%, #1c2d3f 0%, #080f17 74%);
-    }
-
-    body.clear-state {
-      background: radial-gradient(circle at 50% 20%, #14383a 0%, #071316 75%);
-    }
-
-    body.broken-state {
-      background: radial-gradient(circle at 50% 20%, #3d121f 0%, #0e050a 75%);
-    }
+    body.mood-birthday { background: radial-gradient(circle at 50% 15%, #3d1839 0%, #140716 74%); }
+    body.mood-sorry { background: radial-gradient(circle at 50% 15%, #1b203d 0%, #090b17 74%); }
+    body.mood-journey { background: radial-gradient(circle at 50% 15%, #15362e 0%, #071311 74%); }
+    body.mood-travel { background: radial-gradient(circle at 50% 20%, #173342 0%, #1d2838 55%, #090e17 100%); }
+    body.mood-travel .bg-scenery { opacity: 0.42; }
+    body.mood-mirror { background: radial-gradient(circle at 50% 15%, #1c2d3f 0%, #080f17 74%); }
+    body.clear-state { background: radial-gradient(circle at 50% 20%, #14383a 0%, #071316 75%); }
+    body.broken-state { background: radial-gradient(circle at 50% 20%, #3d121f 0%, #0e050a 75%); }
 
     .card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 415px;
-      background: rgba(24, 16, 36, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 28px;
-      padding: 28px 22px 24px;
-      text-align: center;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+      position: relative; z-index: 2; width: 100%; max-width: 415px;
+      background: rgba(24, 16, 36, 0.84); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px; padding: 26px 22px 24px; text-align: center; box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
     }
 
     .stage {
-      width: 132px;
-      height: 132px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      width: 124px; height: 124px; margin: 0 auto 14px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; justify-content: center; position: relative;
     }
+    .stage-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: spinRing 12s linear infinite; }
+    .stage-ring circle { fill: none; stroke: var(--ring-color, #ff8fab); stroke-width: 2.5; stroke-dasharray: 6 7; stroke-linecap: round; transition: stroke 0.8s ease; }
+    @keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    .stage-ring {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      animation: spinRing 12s linear infinite;
-    }
+    .moving-badge { position: relative; z-index: 2; font-size: 46px; animation: gentleFloat 2.6s infinite ease-in-out; }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.07); } }
 
-    .stage-ring circle {
-      fill: none;
-      stroke: var(--ring-color, #ff8fab);
-      stroke-width: 2.5;
-      stroke-dasharray: 6 7;
-      stroke-linecap: round;
-      transition: stroke 0.8s ease;
-    }
-
-    @keyframes spinRing {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .moving-badge {
-      position: relative;
-      z-index: 2;
-      font-size: 48px;
-      animation: gentleFloat 2.6s infinite ease-in-out;
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-7px) scale(1.07); }
-    }
-
+    /* ===== MIRROR ===== */
     .mirror-visual {
-      position: relative;
-      z-index: 2;
-      width: 72px;
-      height: 88px;
-      border-radius: 36px 36px 12px 12px;
+      position: relative; z-index: 2; width: 70px; height: 86px; border-radius: 35px 35px 12px 12px;
       border: 2.5px solid rgba(215, 245, 255, 0.88);
       background: linear-gradient(135deg, rgba(255,255,255,0.36), rgba(130,210,255,0.14));
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
       box-shadow: 0 0 22px rgba(170, 230, 255, 0.24);
     }
-
     .mirror-visual::after {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 30px 30px 8px 8px;
-      background: linear-gradient(120deg, rgba(255,255,255,0.45) 0%, transparent 55%);
-      pointer-events: none;
+      content: ""; position: absolute; inset: 6px; border-radius: 29px 29px 8px 8px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.45) 0%, transparent 55%); pointer-events: none;
     }
+    .mirror-visual .crack-mark { display: none; position: relative; z-index: 2; font-size: 28px; }
 
-    .mirror-visual .crack-mark {
-      display: none;
-      position: relative;
-      z-index: 2;
-      font-size: 30px;
+    .mirror-visual.glow { animation: mirrorGlow 2.4s infinite ease-in-out; }
+    @keyframes mirrorGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(170, 230, 255, 0.30), 0 0 36px rgba(255, 143, 171, 0.12); }
+      50% { box-shadow: 0 0 34px rgba(190, 240, 255, 0.75), 0 0 70px rgba(255, 143, 171, 0.40); }
+    }
+    .mirror-visual.glow-bright { animation: mirrorGlowBright 1.6s infinite ease-in-out; border-color: #fff; }
+    @keyframes mirrorGlowBright {
+      0%, 100% { box-shadow: 0 0 30px rgba(120, 255, 235, 0.6), 0 0 60px rgba(255, 255, 255, 0.3); }
+      50% { box-shadow: 0 0 55px rgba(150, 255, 240, 1), 0 0 100px rgba(255, 230, 250, 0.65); }
     }
 
     .mirror-visual.cracked {
-      transform: rotate(-5deg) scale(0.96);
-      border-color: rgba(255, 110, 135, 0.92);
-      background: linear-gradient(135deg, rgba(255,90,115,0.28), rgba(40,12,20,0.55));
-      animation: shakeBreak 0.42s ease;
+      transform: rotate(-5deg) scale(0.96); border-color: rgba(255, 110, 135, 0.92);
+      background: linear-gradient(135deg, rgba(255,90,115,0.28), rgba(40,12,20,0.55)); animation: shakeBreak 0.42s ease;
     }
-
     .mirror-visual.cracked::after {
       background:
         linear-gradient(48deg, transparent 47%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,0.92) 50%, transparent 51%),
         linear-gradient(-38deg, transparent 48%, rgba(255,140,160,0.88) 49%, rgba(255,140,160,0.88) 51%, transparent 52%);
     }
-
-    .mirror-visual.cracked .crack-mark {
-      display: block;
-    }
-
+    .mirror-visual.cracked .crack-mark { display: block; }
     @keyframes shakeBreak {
-      0% { transform: translateX(0) rotate(0); }
-      25% { transform: translateX(-6px) rotate(-4deg); }
-      50% { transform: translateX(6px) rotate(4deg); }
-      75% { transform: translateX(-4px) rotate(-2deg); }
+      0% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-6px) rotate(-4deg); }
+      50% { transform: translateX(6px) rotate(4deg); } 75% { transform: translateX(-4px) rotate(-2deg); }
       100% { transform: translateX(0) rotate(-5deg); }
     }
 
-    h1 {
-      font-size: 24px;
-      margin-bottom: 5px;
-      color: #fff;
-    }
-
-    .subtitle {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.75);
-      margin-bottom: 16px;
-    }
+    h1 { font-size: 23px; margin-bottom: 4px; color: #fff; }
+    .subtitle { font-size: 13px; color: rgba(255, 255, 255, 0.75); margin-bottom: 14px; }
 
     .message-card {
-      background: rgba(11, 6, 18, 0.6);
-      border-left: 3px solid #ff8fab;
-      border-radius: 16px;
-      padding: 15px 16px;
-      text-align: left;
-      min-height: 118px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin-bottom: 16px;
-      transition: border-left-color 0.8s ease;
+      background: rgba(11, 6, 18, 0.6); border-left: 3px solid #ff8fab; border-radius: 16px; padding: 14px 16px;
+      text-align: left; min-height: 112px; display: flex; flex-direction: column; justify-content: center;
+      margin-bottom: 14px; transition: border-left-color 0.8s ease;
     }
+    .step-tag { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #ffb3c6; margin-bottom: 6px; font-weight: 600; transition: color 0.8s ease; }
+    .message-text { font-size: 14.5px; line-height: 1.65; color: #fff; }
 
-    .step-tag {
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #ffb3c6;
-      margin-bottom: 6px;
-      font-weight: 600;
-      transition: color 0.8s ease;
-    }
-
-    .message-text {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: #fff;
-    }
-
-    .mirror-choices {
-      display: none;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
+    .mirror-choices { display: none; gap: 12px; margin-bottom: 14px; }
     .big-choice {
-      flex: 1;
-      padding: 16px 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
-      transition: transform 0.2s ease;
+      flex: 1; padding: 15px 14px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 17px; font-weight: 700; cursor: pointer; color: #fff; transition: transform 0.2s ease;
     }
+    .big-choice:active { transform: scale(0.96); }
+    .btn-yes { background: linear-gradient(135deg, #2ec4b6, #197b74); }
+    .btn-no { background: linear-gradient(135deg, #e63946, #9c1923); }
 
-    .big-choice:active {
-      transform: scale(0.96);
-    }
-
-    .btn-yes {
-      background: linear-gradient(135deg, #2ec4b6, #197b74);
-    }
-
-    .btn-no {
-      background: linear-gradient(135deg, #e63946, #9c1923);
-    }
-
-    .wish-section {
-      display: none;
-      margin-bottom: 14px;
-    }
-
+    .wish-section { display: none; margin-bottom: 14px; }
     .wish-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 224, 150, 0.45);
+      width: 100%; padding: 12px 16px; border-radius: 999px; border: 1px solid rgba(255, 224, 150, 0.45);
       background: linear-gradient(135deg, rgba(255, 195, 77, 0.26), rgba(255, 138, 101, 0.24));
-      color: #fff3c4;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      color: #fff3c4; font-size: 14px; font-weight: 600; cursor: pointer;
     }
+    .wish-status { font-size: 12.5px; color: #ffe8a3; margin-top: 8px; min-height: 18px; line-height: 1.45; }
 
-    .wish-status {
-      font-size: 12.5px;
-      color: #ffe8a3;
-      margin-top: 8px;
-      min-height: 18px;
-      line-height: 1.45;
-    }
-
-    .reply-section {
-      display: none;
-      margin-top: 8px;
-      text-align: left;
-    }
-
+    .reply-section { display: none; margin-top: 8px; text-align: left; }
     textarea {
-      width: 100%;
-      min-height: 60px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      padding: 10px 12px;
-      font-size: 13px;
-      resize: none;
-      outline: none;
-      margin-bottom: 8px;
+      width: 100%; min-height: 60px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08); color: #fff; padding: 10px 12px; font-size: 13px; resize: none; outline: none; margin-bottom: 8px;
     }
-
-    .copy-btn {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .copy-status {
-      font-size: 12px;
-      color: #ffd6e7;
-      margin-top: 6px;
-      min-height: 16px;
-    }
+    .copy-btn { width: 100%; padding: 10px 14px; border-radius: 999px; border: none; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .copy-status { font-size: 12px; color: #ffd6e7; margin-top: 6px; min-height: 16px; }
 
     .primary-btn {
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, #ff758f, #c9184a);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(201, 24, 74, 0.32);
+      width: 100%; padding: 14px 20px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #ff758f, #c9184a); color: #fff; font-size: 15px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(201, 24, 74, 0.32);
     }
+    .primary-btn:active { transform: scale(0.98); }
 
-    .primary-btn:active {
-      transform: scale(0.98);
+    /* ===== 3D GIFT INTRO ===== */
+    .gift-overlay {
+      position: fixed; inset: 0; z-index: 50; cursor: pointer; overflow: hidden;
+      background: radial-gradient(circle at 50% 70%, #5a2152 0%, #1a0a1d 55%, #0b050e 100%);
+      transition: opacity 0.9s ease;
     }
+    .gift-overlay.hide { opacity: 0; pointer-events: none; }
+    #giftCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .gift-title {
+      position: absolute; top: 9%; left: 0; right: 0; text-align: center; padding: 0 20px;
+      font-size: 19px; font-weight: 700; pointer-events: none; text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+    }
+    .gift-hint {
+      position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; pointer-events: none;
+      font-size: 14px; color: #ffd6e7; animation: hintBlink 1.6s infinite ease-in-out;
+    }
+    .gift-overlay.opened .gift-hint { display: none; }
+    @keyframes hintBlink { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+    /* ===== BUTTERFLIES ===== */
+    .butterfly { position: fixed; bottom: -50px; z-index: 60; pointer-events: none; left: var(--x, 50%); animation: flyUp var(--d, 7s) ease-in forwards; }
+    .butterfly span { display: block; font-size: var(--s, 28px); animation: flutter 1.1s infinite ease-in-out; filter: drop-shadow(0 0 8px rgba(160, 230, 255, 0.9)); }
+    @keyframes flyUp { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-115vh); opacity: 0; } }
+    @keyframes flutter { 0%, 100% { transform: translateX(-18px) rotate(-14deg) scaleX(1); } 50% { transform: translateX(18px) rotate(14deg) scaleX(0.55); } }
   </style>
 </head>
 <body>
@@ -352,10 +163,17 @@
     </svg>
   </div>
 
+  <!-- 3D GIFT INTRO -->
+  <div class="gift-overlay" id="giftOverlay" onclick="openGift()">
+    <canvas id="giftCanvas"></canvas>
+    <div class="gift-title">🎁 A little surprise for you, Drishti</div>
+    <div class="gift-hint">Tap to open</div>
+  </div>
+
   <div class="card">
     <div class="stage" id="stage" style="--ring-color: #ff8fab;">
-      <svg class="stage-ring" viewBox="0 0 132 132" aria-hidden="true">
-        <circle cx="66" cy="66" r="62" />
+      <svg class="stage-ring" viewBox="0 0 124 124" aria-hidden="true">
+        <circle cx="62" cy="62" r="58" />
       </svg>
       <div id="stageContent">
         <div class="moving-badge">🎂</div>
@@ -367,9 +185,7 @@
 
     <div class="message-card" id="messageCard">
       <div class="step-tag" id="stepTag">Step 1 of 5</div>
-      <div class="message-text" id="messageText">
-        Tap below to start.
-      </div>
+      <div class="message-text" id="messageText">Tap below to start.</div>
     </div>
 
     <div class="mirror-choices" id="mirrorChoices">
@@ -390,50 +206,267 @@
       <div class="copy-status" id="copyStatus"></div>
     </div>
 
-    <button class="primary-btn" id="actionBtn" onclick="goNext()">Start ✨</button>
+    <button class="primary-btn" id="actionBtn" style="display:none" onclick="goNext()">Next →</button>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     const flow = [
-      {
-        mood: "mood-birthday",
-        accent: "#ff8fab",
-        icon: "🎂",
-        tag: "1 • Birthday Wish",
-        text: "Happy Birthday, Drishti. Wishing you a calm, happy, and healthy year ahead."
-      },
-      {
-        mood: "mood-sorry",
-        accent: "#8ea8ff",
-        icon: "🙏",
-        tag: "2 • Sorry for My Behavior",
-        text: "I am really sorry for my behavior in the past. I own that mistake, and I’m truly sorry for hurting you."
-      },
-      {
-        mood: "mood-journey",
-        accent: "#5ce1b8",
-        icon: "🌱",
-        tag: "3 • Your Journey Ahead",
-        text: "Please keep moving forward and continue your journey with confidence and peace."
-      },
-      {
-        mood: "mood-travel",
-        accent: "#72efdd",
-        icon: "🧳",
-        tag: "4 • Travel & No Pressure",
-        text: "I know you love going on trips and exploring new places—keep enjoying those moments. And there is zero pressure to reply at all."
-      },
-      {
-        mood: "mood-mirror",
-        accent: "#7fd8ff",
-        icon: "mirror",
-        tag: "5 • The Mirror & Your Wish",
-        text: "About the mirror—tap Yes if it feels clear, or No if it feels broken."
-      }
+      { mood: "mood-birthday", accent: "#ff8fab", icon: "🎂", tag: "1 • Birthday Wish",
+        text: "Happy Birthday, Drishti. Wishing you a calm, happy, and healthy year ahead." },
+      { mood: "mood-sorry", accent: "#8ea8ff", icon: "🙏", tag: "2 • Sorry for My Behavior",
+        text: "I am really sorry for my behavior in the past. I own that mistake, and I’m truly sorry for hurting you." },
+      { mood: "mood-journey", accent: "#5ce1b8", icon: "🌱", tag: "3 • Your Journey Ahead",
+        text: "Please keep moving forward and continue your journey with confidence and peace." },
+      { mood: "mood-travel", accent: "#72efdd", icon: "🧳", tag: "4 • Travel & No Pressure",
+        text: "I know you love going on trips and exploring new places—keep enjoying those moments. And there is zero pressure to reply at all." },
+      { mood: "mood-mirror", accent: "#7fd8ff", icon: "mirror", tag: "5 • The Mirror & Your Wish",
+        text: "About the mirror—tap Yes if it feels clear, or No if it feels broken." }
     ];
 
     let step = -1;
     let typeInterval = null;
+    let giftOpened = false;
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    /* ================= 3D GIFT (Three.js) ================= */
+    let G = null;
+
+    function initGift3D() {
+      if (typeof THREE === "undefined") return;
+      try {
+        const canvas = document.getElementById("giftCanvas");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        const dir = new THREE.DirectionalLight(0xffffff, 0.85);
+        dir.position.set(5, 9, 7);
+        scene.add(dir);
+        const inner = new THREE.PointLight(0xffe2a8, 0, 12);
+        inner.position.set(0, 2.6, 0);
+        scene.add(inner);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const pinkMat = new THREE.MeshPhongMaterial({ color: 0xff9ebb, shininess: 60 });
+        const lidMat = new THREE.MeshPhongMaterial({ color: 0xff7fa6, shininess: 60 });
+        const ribMat = new THREE.MeshPhongMaterial({ color: 0xc9184a, shininess: 90 });
+
+        const body = new THREE.Mesh(new THREE.BoxGeometry(3, 2, 3), pinkMat);
+        body.position.y = 1;
+        group.add(body);
+        const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.02, 3.02), ribMat);
+        r1.position.y = 1;
+        group.add(r1);
+        const r2 = new THREE.Mesh(new THREE.BoxGeometry(3.02, 2.02, 0.5), ribMat);
+        r2.position.y = 1;
+        group.add(r2);
+
+        const glowMat = new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, opacity: 0 });
+        const glowPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), glowMat);
+        glowPlane.rotation.x = -Math.PI / 2;
+        glowPlane.position.y = 2.03;
+        group.add(glowPlane);
+
+        const lidPivot = new THREE.Group();
+        lidPivot.position.set(0, 2, -1.5);
+        group.add(lidPivot);
+
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.5, 3.3), lidMat);
+        lid.position.set(0, 0.25, 1.5);
+        lidPivot.add(lid);
+        const lr1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.52, 3.32), ribMat);
+        lr1.position.set(0, 0.25, 1.5);
+        lidPivot.add(lr1);
+        const lr2 = new THREE.Mesh(new THREE.BoxGeometry(3.32, 0.52, 0.5), ribMat);
+        lr2.position.set(0, 0.25, 1.5);
+        lidPivot.add(lr2);
+
+        const bow = new THREE.Group();
+        bow.position.set(0, 0.72, 1.5);
+        const loopGeo = new THREE.TorusGeometry(0.4, 0.13, 12, 28);
+        const loopL = new THREE.Mesh(loopGeo, ribMat);
+        loopL.position.x = -0.42; loopL.rotation.z = 0.5; loopL.rotation.y = 0.5;
+        const loopR = new THREE.Mesh(loopGeo, ribMat);
+        loopR.position.x = 0.42; loopR.rotation.z = -0.5; loopR.rotation.y = -0.5;
+        const knot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), ribMat);
+        bow.add(loopL, loopR, knot);
+        lidPivot.add(bow);
+
+        const balloons = [];
+        const confetti = [];
+
+        function makeBalloon(color) {
+          const g = new THREE.Group();
+          const ball = new THREE.Mesh(
+            new THREE.SphereGeometry(0.5, 24, 24),
+            new THREE.MeshPhongMaterial({ color, shininess: 110, specular: 0xffffff })
+          );
+          ball.scale.set(1, 1.22, 1);
+          g.add(ball);
+          const tie = new THREE.Mesh(
+            new THREE.ConeGeometry(0.1, 0.16, 10),
+            new THREE.MeshPhongMaterial({ color })
+          );
+          tie.position.y = -0.64;
+          tie.rotation.x = Math.PI;
+          g.add(tie);
+          const lineGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(0, -0.72, 0), new THREE.Vector3(0.05, -2.0, 0)
+          ]);
+          g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xffffff })));
+          return g;
+        }
+
+        G = {
+          renderer, scene, camera, group, lidPivot, inner, glowPlane, balloons, confetti,
+          makeBalloon, opened: false, openTime: 0, raf: 0, clock: new THREE.Clock(), dead: false
+        };
+
+        resizeGift();
+        window.addEventListener("resize", resizeGift);
+        animateGift();
+      } catch (e) {
+        G = null;
+      }
+    }
+
+    function resizeGift() {
+      if (!G) return;
+      const canvas = G.renderer.domElement;
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      G.renderer.setSize(w, h, false);
+      const aspect = w / h;
+      G.camera.aspect = aspect;
+      const d = Math.max(12, 6.4 / (0.728 * aspect));
+      G.camera.position.set(0, 3.5 + d * 0.28, d);
+      G.camera.lookAt(0, 3.4, 0);
+      G.camera.updateProjectionMatrix();
+    }
+
+    function animateGift() {
+      if (!G || G.dead) return;
+      G.raf = requestAnimationFrame(animateGift);
+      const dt = Math.min(G.clock.getDelta(), 0.05);
+      const t = G.clock.elapsedTime;
+
+      if (!G.opened) {
+        G.group.rotation.y = Math.sin(t * 0.8) * 0.45;
+        G.group.position.y = Math.abs(Math.sin(t * 2.2)) * 0.18;
+        G.lidPivot.rotation.x = -Math.abs(Math.sin(t * 2.2)) * 0.05;
+      } else {
+        G.group.rotation.y += (0.25 - G.group.rotation.y) * 0.06;
+        G.group.position.y += (0 - G.group.position.y) * 0.1;
+        G.lidPivot.rotation.x += (-2.0 - G.lidPivot.rotation.x) * 0.07;
+        G.inner.intensity += (2.4 - G.inner.intensity) * 0.06;
+        G.glowPlane.material.opacity += (1 - G.glowPlane.material.opacity) * 0.06;
+      }
+
+      G.balloons.forEach(b => {
+        if (!G.opened) return;
+        const lt = t - G.openTime - b.delay;
+        if (lt < 0) { b.mesh.visible = false; return; }
+        b.mesh.visible = true;
+        const s = Math.min(1, lt * 2.5);
+        b.mesh.scale.setScalar(s);
+        b.mesh.position.set(
+          b.sx * lt * 0.7 + Math.sin(lt * 2 + b.phase) * 0.4,
+          2.2 + lt * b.vy,
+          b.z
+        );
+        b.mesh.rotation.z = Math.sin(lt * 2 + b.phase) * 0.15;
+      });
+
+      for (let i = G.confetti.length - 1; i >= 0; i--) {
+        const c = G.confetti[i];
+        c.vy -= 9 * dt;
+        c.mesh.position.x += c.vx * dt;
+        c.mesh.position.y += c.vy * dt;
+        c.mesh.position.z += c.vz * dt;
+        c.mesh.rotation.x += c.rx * dt;
+        c.mesh.rotation.y += c.ry * dt;
+        if (c.mesh.position.y < -6) {
+          G.scene.remove(c.mesh);
+          G.confetti.splice(i, 1);
+        }
+      }
+
+      G.renderer.render(G.scene, G.camera);
+    }
+
+    function burstGift() {
+      const colors = [0xff8fab, 0xffd166, 0x7fd8ff, 0xc77dff, 0x5ce1b8, 0xffffff, 0xff5d8f];
+
+      for (let i = 0; i < 9; i++) {
+        const mesh = G.makeBalloon(colors[i % colors.length]);
+        mesh.visible = false;
+        G.scene.add(mesh);
+        G.balloons.push({
+          mesh, delay: i * 0.13, vy: rand(3.2, 4.8), sx: rand(-2.2, 2.2),
+          phase: rand(0, 6), z: rand(-0.6, 0.8)
+        });
+      }
+
+      for (let i = 0; i < 90; i++) {
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.13, 0.22),
+          new THREE.MeshBasicMaterial({ color: colors[i % colors.length], side: THREE.DoubleSide })
+        );
+        mesh.position.set(rand(-0.8, 0.8), 2.3, rand(-0.8, 0.8));
+        G.scene.add(mesh);
+        G.confetti.push({
+          mesh, vx: rand(-4, 4), vy: rand(5, 11), vz: rand(-2, 3),
+          rx: rand(-9, 9), ry: rand(-9, 9)
+        });
+      }
+    }
+
+    function openGift() {
+      if (giftOpened) return;
+      giftOpened = true;
+      const overlay = document.getElementById("giftOverlay");
+      overlay.classList.add("opened");
+
+      if (G) {
+        G.opened = true;
+        G.openTime = G.clock.elapsedTime;
+        burstGift();
+      }
+
+      setTimeout(() => {
+        overlay.classList.add("hide");
+        goNext();
+        setTimeout(() => {
+          if (G) {
+            G.dead = true;
+            cancelAnimationFrame(G.raf);
+            G.renderer.dispose();
+          }
+          overlay.remove();
+        }, 1000);
+      }, G ? 4300 : 100);
+    }
+
+    /* ================= BUTTERFLIES ================= */
+    function spawnButterflies(n) {
+      for (let i = 0; i < n; i++) {
+        const b = document.createElement("div");
+        b.className = "butterfly";
+        b.style.setProperty("--x", rand(4, 92) + "%");
+        b.style.setProperty("--d", rand(6, 10) + "s");
+        b.style.setProperty("--s", rand(22, 38) + "px");
+        b.style.animationDelay = rand(0, 2.5) + "s";
+        b.innerHTML = "<span>🦋</span>";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 14000);
+      }
+    }
 
     function animateText(el, text) {
       clearInterval(typeInterval);
@@ -476,7 +509,7 @@
 
       if (item.icon === "mirror") {
         stageContent.innerHTML = `
-          <div class="mirror-visual" id="mirrorBox">
+          <div class="mirror-visual glow" id="mirrorBox">
             <span class="crack-mark">💔</span>
           </div>
         `;
@@ -484,6 +517,7 @@
         wishSection.style.display = "block";
         replySection.style.display = "block";
         actionBtn.style.display = "none";
+        spawnButterflies(7);
       } else {
         stageContent.innerHTML = `<div class="moving-badge">${item.icon}</div>`;
         mirrorChoices.style.display = "none";
@@ -507,13 +541,16 @@
         stage.style.setProperty("--ring-color", "#2ec4b6");
         messageCard.style.borderLeftColor = "#2ec4b6";
         tagEl.style.color = "#2ec4b6";
-        mirrorBox.classList.remove("cracked");
+        mirrorBox.classList.remove("cracked", "glow");
+        mirrorBox.classList.add("glow-bright");
+        spawnButterflies(18);
         animateText(textEl, "Yes — clear mirror. Wishing you peace, great trips ahead, and a happy birthday, Drishti.");
       } else {
         document.body.className = "broken-state";
         stage.style.setProperty("--ring-color", "#ff6b81");
         messageCard.style.borderLeftColor = "#ff6b81";
         tagEl.style.color = "#ff6b81";
+        mirrorBox.classList.remove("glow", "glow-bright");
         mirrorBox.classList.add("cracked");
         animateText(textEl, "No — broken mirror. I’m really sorry for my part, and I still wish you happiness and peace ahead.");
       }
@@ -524,6 +561,7 @@
       const wishBtn = document.getElementById("wishBtn");
       wishStatus.textContent = "✨ May every wish you make come true. Happy Birthday, Drishti!";
       wishBtn.textContent = "🌟 Wish Sent — May It Come True";
+      spawnButterflies(10);
     }
 
     function copyMessage() {
@@ -540,6 +578,8 @@
         status.textContent = "Select and copy the text manually.";
       });
     }
+
+    initGift3D();
   </script>
 </body>
 </html>
