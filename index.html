@@ -127,7 +127,7 @@
     }
     .primary-btn:active { transform: scale(0.98); }
 
-    /* ===== 3D GIFT INTRO ===== */
+    /* ===== GIFT INTRO ===== */
     .gift-overlay {
       position: fixed; inset: 0; z-index: 50; cursor: pointer; overflow: hidden;
       background: radial-gradient(circle at 50% 70%, #5a2152 0%, #1a0a1d 55%, #0b050e 100%);
@@ -136,15 +136,33 @@
     .gift-overlay.hide { opacity: 0; pointer-events: none; }
     #giftCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
+    /* fallback gift (shown until 3D is ready, or forever if 3D fails) */
+    .fallback-gift {
+      position: absolute; left: 50%; top: 48%; font-size: 130px; line-height: 1; z-index: 3; pointer-events: none;
+      transform: translate(-50%, -50%); animation: fbBounce 1.8s infinite ease-in-out;
+      filter: drop-shadow(0 12px 28px rgba(255, 120, 170, 0.55));
+    }
+    @keyframes fbBounce {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0) scale(1); }
+      25% { transform: translate(-50%, -56%) rotate(-5deg) scale(1.04); }
+      75% { transform: translate(-50%, -56%) rotate(5deg) scale(1.04); }
+    }
+    .fallback-gift.popped { animation: fbPop 0.9s ease-out forwards; }
+    @keyframes fbPop {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      35% { transform: translate(-50%, -50%) scale(1.5) rotate(8deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+    }
+
     .gift-title {
       position: absolute; top: 9%; left: 0; right: 0; text-align: center; padding: 0 20px;
       font-size: 19px; font-weight: 700; pointer-events: none; text-shadow: 0 2px 14px rgba(0,0,0,0.6);
-      transition: opacity 0.6s ease;
+      transition: opacity 0.6s ease; z-index: 4;
     }
     .gift-overlay.opened .gift-title { opacity: 0; }
 
     .gift-hint {
-      position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; pointer-events: none;
+      position: absolute; bottom: 9%; left: 0; right: 0; text-align: center; pointer-events: none; z-index: 4;
       font-size: 14px; color: #ffd6e7; animation: hintBlink 1.6s infinite ease-in-out;
     }
     .gift-overlay.opened .gift-hint { display: none; }
@@ -152,7 +170,6 @@
     .gift-continue.show { display: block; position: absolute; bottom: 7%; left: 0; right: 0; text-align: center; font-size: 13px; color: #ffd6e7; z-index: 9; animation: hintBlink 1.6s infinite ease-in-out; pointer-events: none; }
     @keyframes hintBlink { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
-    /* light rays behind the box */
     .rays {
       position: absolute; left: 50%; top: 52%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax;
       background: repeating-conic-gradient(from 0deg, rgba(255, 230, 180, 0.24) 0deg 8deg, transparent 8deg 22deg);
@@ -167,7 +184,7 @@
     .gift-overlay.opened .flash { animation: flashPop 0.9s ease-out; }
     @keyframes flashPop { 0% { opacity: 0.85; } 100% { opacity: 0; } }
 
-    /* PLACARD (pops out of the gift) */
+    /* PLACARD */
     .placard {
       position: absolute; left: 50%; top: 50%; width: min(78vw, 290px); z-index: 8; pointer-events: none;
       background: linear-gradient(160deg, #fff8fb, #ffe3ec); color: #5a1030; text-align: center;
@@ -204,10 +221,11 @@
     </svg>
   </div>
 
-  <!-- 3D GIFT INTRO -->
+  <!-- GIFT INTRO -->
   <div class="gift-overlay" id="giftOverlay" onclick="openGift()">
     <div class="rays"></div>
     <canvas id="giftCanvas"></canvas>
+    <div class="fallback-gift" id="fallbackGift">🎁</div>
     <div class="flash"></div>
     <div class="gift-title">🎁 A little surprise for you, Drishti</div>
     <div class="gift-hint">Tap to open</div>
@@ -260,7 +278,6 @@
     <button class="primary-btn" id="actionBtn" style="display:none" onclick="goNext()">Next →</button>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     const flow = [
       { mood: "mood-birthday", accent: "#ff8fab", icon: "🎂", tag: "1 • Birthday Wish",
@@ -369,4 +386,308 @@
         const balloons = [];
         const confetti = [];
 
-        func
+        function makeBalloon(color) {
+          const g = new THREE.Group();
+          const ball = new THREE.Mesh(
+            new THREE.SphereGeometry(0.5, 24, 24),
+            new THREE.MeshPhongMaterial({ color, shininess: 110, specular: 0xffffff })
+          );
+          ball.scale.set(1, 1.22, 1);
+          g.add(ball);
+          const tie = new THREE.Mesh(
+            new THREE.ConeGeometry(0.1, 0.16, 10),
+            new THREE.MeshPhongMaterial({ color })
+          );
+          tie.position.y = -0.64;
+          tie.rotation.x = Math.PI;
+          g.add(tie);
+          const lineGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(0, -0.72, 0), new THREE.Vector3(0.05, -2.0, 0)
+          ]);
+          g.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xffffff })));
+          return g;
+        }
+
+        G = {
+          renderer, scene, camera, group, lidPivot, inner, glowPlane, balloons, confetti,
+          makeBalloon, opened: false, openTime: 0, raf: 0, clock: new THREE.Clock(), dead: false
+        };
+
+        resizeGift();
+        window.addEventListener("resize", resizeGift);
+        G.renderer.render(G.scene, G.camera); // first frame; throws if WebGL is broken
+        document.getElementById("fallbackGift").style.display = "none"; // 3D works → hide emoji gift
+        animateGift();
+      } catch (e) {
+        G = null; // keep the emoji gift
+      }
+    }
+
+    function resizeGift() {
+      if (!G) return;
+      const canvas = G.renderer.domElement;
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      G.renderer.setSize(w, h, false);
+      const aspect = w / h;
+      G.camera.aspect = aspect;
+      const d = Math.max(12, 6.4 / (0.728 * aspect));
+      G.camera.position.set(0, 3.5 + d * 0.28, d);
+      G.camera.lookAt(0, 3.4, 0);
+      G.camera.updateProjectionMatrix();
+    }
+
+    function animateGift() {
+      if (!G || G.dead) return;
+      G.raf = requestAnimationFrame(animateGift);
+      const dt = Math.min(G.clock.getDelta(), 0.05);
+      const t = G.clock.elapsedTime;
+
+      if (!G.opened) {
+        G.group.rotation.y = Math.sin(t * 0.8) * 0.45;
+        G.group.position.y = Math.abs(Math.sin(t * 2.2)) * 0.18;
+        G.lidPivot.rotation.x = -Math.abs(Math.sin(t * 2.2)) * 0.05;
+      } else {
+        const lt0 = t - G.openTime;
+        G.group.rotation.y += (0.25 - G.group.rotation.y) * 0.06;
+        G.group.position.y += (0 - G.group.position.y) * 0.1;
+        G.lidPivot.rotation.x += (-2.0 - G.lidPivot.rotation.x) * 0.07;
+        G.inner.intensity += (2.4 - G.inner.intensity) * 0.06;
+        G.glowPlane.material.opacity += (1 - G.glowPlane.material.opacity) * 0.06;
+        const pop = 1 + 0.14 * Math.exp(-lt0 * 3.5) * Math.sin(lt0 * 18);
+        G.group.scale.setScalar(pop);
+      }
+
+      G.balloons.forEach(b => {
+        if (!G.opened) return;
+        const lt = t - G.openTime - b.delay;
+        if (lt < 0) { b.mesh.visible = false; return; }
+        b.mesh.visible = true;
+        const s = Math.min(1, lt * 2.5);
+        b.mesh.scale.setScalar(s);
+        b.mesh.position.set(
+          b.sx * lt * 0.7 + Math.sin(lt * 2 + b.phase) * 0.4,
+          2.2 + lt * b.vy,
+          b.z
+        );
+        b.mesh.rotation.z = Math.sin(lt * 2 + b.phase) * 0.15;
+      });
+
+      for (let i = G.confetti.length - 1; i >= 0; i--) {
+        const c = G.confetti[i];
+        c.vy -= 9 * dt;
+        c.mesh.position.x += c.vx * dt;
+        c.mesh.position.y += c.vy * dt;
+        c.mesh.position.z += c.vz * dt;
+        c.mesh.rotation.x += c.rx * dt;
+        c.mesh.rotation.y += c.ry * dt;
+        if (c.mesh.position.y < -6) {
+          G.scene.remove(c.mesh);
+          G.confetti.splice(i, 1);
+        }
+      }
+
+      G.renderer.render(G.scene, G.camera);
+    }
+
+    function burstGift() {
+      const colors = [0xff8fab, 0xffd166, 0x7fd8ff, 0xc77dff, 0x5ce1b8, 0xffffff, 0xff5d8f];
+
+      for (let i = 0; i < 9; i++) {
+        const mesh = G.makeBalloon(colors[i % colors.length]);
+        mesh.visible = false;
+        G.scene.add(mesh);
+        G.balloons.push({
+          mesh, delay: i * 0.13, vy: rand(3.2, 4.8), sx: rand(-2.2, 2.2),
+          phase: rand(0, 6), z: rand(-0.6, 0.8)
+        });
+      }
+
+      for (let i = 0; i < 110; i++) {
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.13, 0.22),
+          new THREE.MeshBasicMaterial({ color: colors[i % colors.length], side: THREE.DoubleSide })
+        );
+        mesh.position.set(rand(-0.8, 0.8), 2.3, rand(-0.8, 0.8));
+        G.scene.add(mesh);
+        G.confetti.push({
+          mesh, vx: rand(-4, 4), vy: rand(5, 11), vz: rand(-2, 3),
+          rx: rand(-9, 9), ry: rand(-9, 9)
+        });
+      }
+    }
+
+    function finishGift() {
+      if (giftFinished) return;
+      giftFinished = true;
+      const overlay = document.getElementById("giftOverlay");
+      overlay.classList.add("hide");
+      goNext();
+      setTimeout(() => {
+        if (G) {
+          G.dead = true;
+          cancelAnimationFrame(G.raf);
+          G.renderer.dispose();
+        }
+        overlay.remove();
+      }, 1000);
+    }
+
+    function openGift() {
+      if (giftOpened) {
+        if (canSkip) finishGift();
+        return;
+      }
+      giftOpened = true;
+      const overlay = document.getElementById("giftOverlay");
+      overlay.classList.add("opened");
+
+      if (G) {
+        G.opened = true;
+        G.openTime = G.clock.elapsedTime;
+        burstGift();
+      } else {
+        // emoji fallback: gift pops, balloons + confetti emojis fly
+        document.getElementById("fallbackGift").classList.add("popped");
+        rainEmojis(["🎈", "🎈", "🎉", "🎊", "🎈"], 26, true);
+        rainEmojis(["🎊", "✨", "🎉"], 18, false);
+      }
+
+      rainEmojis(["💗", "💖", "💕", "✨", "🌸"], 16, true);
+
+      setTimeout(() => {
+        canSkip = true;
+        document.getElementById("giftContinue").classList.add("show");
+      }, 3600);
+
+      setTimeout(finishGift, 9000);
+    }
+
+    function animateText(el, text) {
+      clearInterval(typeInterval);
+      el.textContent = "";
+      let i = 0;
+      typeInterval = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(typeInterval);
+      }, 18);
+    }
+
+    function goNext() {
+      step++;
+      const stage = document.getElementById("stage");
+      const stageContent = document.getElementById("stageContent");
+      const tagEl = document.getElementById("stepTag");
+      const textEl = document.getElementById("messageText");
+      const messageCard = document.getElementById("messageCard");
+      const actionBtn = document.getElementById("actionBtn");
+      const mirrorChoices = document.getElementById("mirrorChoices");
+      const wishSection = document.getElementById("wishSection");
+      const wishStatus = document.getElementById("wishStatus");
+      const replySection = document.getElementById("replySection");
+
+      if (step >= flow.length) {
+        step = 0;
+        wishStatus.textContent = "";
+      }
+
+      const item = flow[step];
+
+      document.body.className = item.mood;
+      stage.style.setProperty("--ring-color", item.accent);
+      messageCard.style.borderLeftColor = item.accent;
+      tagEl.style.color = item.accent;
+
+      tagEl.textContent = item.tag;
+      animateText(textEl, item.text);
+
+      if (item.icon === "mirror") {
+        stageContent.innerHTML = `
+          <div class="mirror-visual glow" id="mirrorBox">
+            <span class="crack-mark">💔</span>
+          </div>
+        `;
+        mirrorChoices.style.display = "flex";
+        wishSection.style.display = "block";
+        replySection.style.display = "block";
+        actionBtn.style.display = "none";
+      } else {
+        stageContent.innerHTML = `<div class="moving-badge">${item.icon}</div>`;
+        mirrorChoices.style.display = "none";
+        wishSection.style.display = "none";
+        replySection.style.display = "none";
+        actionBtn.style.display = "block";
+        actionBtn.textContent = step === flow.length - 2 ? "Go to Mirror 🪞" : "Next →";
+      }
+    }
+
+    function pickMirror(choice) {
+      const stage = document.getElementById("stage");
+      const mirrorBox = document.getElementById("mirrorBox");
+      const textEl = document.getElementById("messageText");
+      const messageCard = document.getElementById("messageCard");
+      const tagEl = document.getElementById("stepTag");
+      if (!mirrorBox) return;
+
+      if (choice === "yes") {
+        document.body.className = "clear-state";
+        stage.style.setProperty("--ring-color", "#ff6b9d");
+        messageCard.style.borderLeftColor = "#ff6b9d";
+        tagEl.style.color = "#ff6b9d";
+        mirrorBox.classList.remove("cracked", "glow");
+        mirrorBox.classList.add("glow-bright");
+        rainEmojis(["🌹", "❤️", "💖", "🌹", "💕", "🌸"], 28, false);
+        animateText(textEl, "Yes — clear mirror 🌹 Wishing you peace, great trips ahead, and a happy birthday, Drishti.");
+      } else {
+        document.body.className = "broken-state";
+        stage.style.setProperty("--ring-color", "#7bd88f");
+        messageCard.style.borderLeftColor = "#7bd88f";
+        tagEl.style.color = "#7bd88f";
+        mirrorBox.classList.remove("glow", "glow-bright");
+        mirrorBox.classList.add("cracked");
+        rainEmojis(["🍀", "⭐", "✨", "🌟", "🍀"], 24, false);
+        animateText(textEl, "No — broken mirror. I’m sorry for my part. Good luck 🍀 for everything ahead, Drishti — I wish you happiness and peace.");
+      }
+    }
+
+    function sendWish() {
+      const wishStatus = document.getElementById("wishStatus");
+      const wishBtn = document.getElementById("wishBtn");
+      wishStatus.textContent = "✨ May every wish you make come true. Happy Birthday, Drishti!";
+      wishBtn.textContent = "🌟 Wish Sent — May It Come True";
+      rainEmojis(["✨", "⭐", "🌟"], 14, true);
+    }
+
+    function copyMessage() {
+      const input = document.getElementById("replyInput");
+      const status = document.getElementById("copyStatus");
+      const val = input.value.trim();
+      if (!val) {
+        status.textContent = "Write a short line first.";
+        return;
+      }
+      navigator.clipboard.writeText(val).then(() => {
+        status.textContent = "Copied! You can paste it anywhere.";
+      }).catch(() => {
+        status.textContent = "Select and copy the text manually.";
+      });
+    }
+
+    /* ===== Load Three.js: try 3 sources one by one ===== */
+    function loadThree(urls, i) {
+      if (i >= urls.length) return; // all failed → emoji gift stays
+      const s = document.createElement("script");
+      s.src = urls[i];
+      s.onload = initGift3D;
+      s.onerror = () => loadThree(urls, i + 1);
+      document.head.appendChild(s);
+    }
+    loadThree([
+      "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+      "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+      "https://unpkg.com/three@0.128.0/build/three.min.js"
+    ], 0);
+  </script>
+</body>
+</html>
