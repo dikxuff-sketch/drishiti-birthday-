@@ -25,10 +25,50 @@
     body.clear-state { background: radial-gradient(circle at 50% 20%, #3a1230 0%, #14060f 75%); }
     body.broken-state { background: radial-gradient(circle at 50% 20%, #1f2f1a 0%, #0a1008 75%); }
 
+    /* ===== MAIN CARD WITH ROTATING LED BORDER ===== */
     .card {
       position: relative; z-index: 2; width: 100%; max-width: 415px;
-      background: rgba(24, 16, 36, 0.84); border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 28px; padding: 26px 22px 24px; text-align: center; box-shadow: 0 24px 55px rgba(0, 0, 0, 0.6);
+      background: rgba(20, 13, 30, 0.94);
+      border-radius: 28px; padding: 26px 22px 24px; text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      isolation: isolate;
+      --led-color: #ff8fab;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -65%;
+      z-index: -2;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 55deg,
+        var(--led-color, #ff8fab) 85deg,
+        #fff0f5 110deg,
+        var(--led-color, #ff8fab) 135deg,
+        transparent 175deg 235deg,
+        #7fd8ff 265deg,
+        #ffffff 285deg,
+        #7fd8ff 305deg,
+        transparent 345deg 360deg
+      );
+      animation: ledRotate 4.5s linear infinite;
+      filter: blur(2px);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 2.5px;
+      z-index: -1;
+      border-radius: 25.5px;
+      background: rgba(21, 14, 32, 0.96);
+    }
+
+    @keyframes ledRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .stage {
@@ -261,7 +301,7 @@
     <div class="gift-continue" id="giftContinue">Tap anywhere to continue →</div>
   </div>
 
-  <div class="card">
+  <div class="card" id="mainCard">
     <div class="stage" id="stage" style="--ring-color: #ff8fab;">
       <svg class="stage-ring" viewBox="0 0 124 124" aria-hidden="true">
         <circle cx="62" cy="62" r="58" />
@@ -382,6 +422,7 @@
 
     function goNext() {
       step++;
+      const mainCard = document.getElementById("mainCard");
       const stage = document.getElementById("stage");
       const stageContent = document.getElementById("stageContent");
       const tagEl = document.getElementById("stepTag");
@@ -401,6 +442,7 @@
       const item = flow[step];
 
       document.body.className = item.mood;
+      mainCard.style.setProperty("--led-color", item.accent);
       stage.style.setProperty("--ring-color", item.accent);
       messageCard.style.borderLeftColor = item.accent;
       tagEl.style.color = item.accent;
@@ -429,6 +471,7 @@
     }
 
     function pickMirror(choice) {
+      const mainCard = document.getElementById("mainCard");
       const stage = document.getElementById("stage");
       const mirrorBox = document.getElementById("mirrorBox");
       const textEl = document.getElementById("messageText");
@@ -438,6 +481,7 @@
 
       if (choice === "yes") {
         document.body.className = "clear-state";
+        mainCard.style.setProperty("--led-color", "#ff6b9d");
         stage.style.setProperty("--ring-color", "#ff6b9d");
         messageCard.style.borderLeftColor = "#ff6b9d";
         tagEl.style.color = "#ff6b9d";
@@ -447,6 +491,7 @@
         animateText(textEl, "Yes — clear mirror 🌹 Wishing you peace, great trips ahead, and a happy birthday, Drishti.");
       } else {
         document.body.className = "broken-state";
+        mainCard.style.setProperty("--led-color", "#7bd88f");
         stage.style.setProperty("--ring-color", "#7bd88f");
         messageCard.style.borderLeftColor = "#7bd88f";
         tagEl.style.color = "#7bd88f";
