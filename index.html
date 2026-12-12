@@ -427,4 +427,300 @@
     <div class="gift-continue" id="giftContinue">Tap anywhere to continue →</div>
   </div>
 
-  
+  <div class="card" id="mainCard">
+    <div class="stage" id="stage" style="--ring-color: #ff8fab;">
+      <svg class="stage-ring" viewBox="0 0 124 124" aria-hidden="true">
+        <circle cx="62" cy="62" r="58" />
+      </svg>
+      <div id="stageContent">
+        <div class="moving-badge">🎂</div>
+      </div>
+    </div>
+
+    <h1>Happy Birthday, Drishti Chhetri</h1>
+    <p class="subtitle">Simple words, straight from the heart.</p>
+
+    <div class="message-card" id="messageCard">
+      <div class="step-tag" id="stepTag">Step 1 of 6</div>
+      <div class="message-text" id="messageText">Tap below to start.</div>
+    </div>
+
+    <div class="mirror-choices" id="mirrorChoices">
+      <button class="big-choice btn-yes" onclick="pickMirror('yes')">Yes 🪞</button>
+      <button class="big-choice btn-no" onclick="pickMirror('no')">No 💥</button>
+    </div>
+
+    <div class="wish-section" id="wishSection">
+      <button class="wish-btn" id="wishBtn" onclick="sendWish()">
+        🌟 Make a Wish & Hope It Comes True
+      </button>
+      <div class="wish-status" id="wishStatus"></div>
+    </div>
+
+    <div class="reply-section" id="replySection">
+      <textarea id="replyInput" placeholder="Write a short reply if you want..."></textarea>
+      <button class="copy-btn" onclick="copyMessage()">Copy Reply</button>
+      <div class="copy-status" id="copyStatus"></div>
+    </div>
+
+    <div class="final-note-card" id="finalNoteCard">
+      <div class="final-note-header">
+        <span>🕯️ Placard</span>
+        <span>😊</span>
+      </div>
+      <div class="final-note-text" id="finalNoteText"></div>
+      <div class="final-note-footer">Thank you for the memories 😊 — I'm sorry for my behavior.</div>
+    </div>
+
+    <button class="primary-btn" id="actionBtn" style="display:none" onclick="goNext()">Next →</button>
+  </div>
+
+  <script>
+    const flow = [
+      { mood: "mood-birthday", accent: "#ff8fab", icon: "🎂", tag: "1 • Birthday Wish",
+        text: "Happy Birthday, Drishti Chhetri. Wishing you a calm, happy, and healthy year ahead." },
+      { mood: "mood-sorry", accent: "#8ea8ff", icon: "🙏", tag: "2 • Sorry for My Behavior",
+        text: "I am really sorry for my behavior in the past. Looking back practically, I see where I was wrong, and I’m truly sorry for it." },
+      { mood: "mood-journey", accent: "#5ce1b8", icon: "🌱", tag: "3 • Your Journey Ahead",
+        text: "Please keep moving forward and continue your journey with confidence and peace." },
+      { mood: "mood-travel", accent: "#72efdd", icon: "🧳", tag: "4 • Travel & No Pressure",
+        text: "I know you love going on trips and exploring new places—keep enjoying those moments. And there is zero pressure to reply at all." },
+      { mood: "mood-mirror", accent: "#7fd8ff", icon: "mirror", tag: "5 • The Mirror & Your Wish",
+        text: "About the mirror—tap Yes if it feels clear, or No if it feels broken. Tap Next when ready for the candle." },
+      { mood: "mood-candle", accent: "#ffb703", icon: "candle", tag: "6 • Candle & Smoke",
+        text: "Thank you for the memories 🕯️✨ Good luck 🍀 — Be safe, I have always good memories with you and I'm sorry for my behavior 😊" }
+    ];
+
+    const placardFinalText = "Good luck • I can do only this much for you • Wish you Happy Birthday • Be safe";
+
+    let step = -1;
+    let typeInterval = null;
+    let noteTypeInterval = null;
+    let snuffTimer = null;
+    let giftOpened = false;
+    let giftFinished = false;
+    let autoFinishTimer = null;
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    function rainEmojis(list, n, up) {
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement("div");
+        el.className = "faller" + (up ? " up" : "");
+        el.style.setProperty("--x", rand(2, 96) + "%");
+        el.style.setProperty("--d", rand(5, 8.5) + "s");
+        el.style.setProperty("--s", rand(20, 36) + "px");
+        el.style.animationDelay = rand(0, 1.8) + "s";
+        el.innerHTML = "<span>" + list[Math.floor(rand(0, list.length))] + "</span>";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 11000);
+      }
+    }
+
+    function finishGift() {
+      if (giftFinished) return;
+      giftFinished = true;
+      clearTimeout(autoFinishTimer);
+
+      const overlay = document.getElementById("giftOverlay");
+      if (overlay) {
+        overlay.classList.add("hide");
+        overlay.style.pointerEvents = "none";
+        setTimeout(() => overlay.remove(), 750);
+      }
+      goNext();
+    }
+
+    function handleOverlayClick() {
+      if (!giftOpened) {
+        giftOpened = true;
+        const overlay = document.getElementById("giftOverlay");
+        overlay.classList.add("opened");
+
+        rainEmojis(["🎈", "🎉", "🎊", "🎈"], 22, true);
+        rainEmojis(["💗", "💖", "💕", "✨", "🌸"], 16, false);
+
+        setTimeout(() => {
+          const cont = document.getElementById("giftContinue");
+          if (cont && !giftFinished) cont.classList.add("show");
+        }, 1200);
+
+        autoFinishTimer = setTimeout(finishGift, 7500);
+      } else {
+        finishGift();
+      }
+    }
+
+    function animateText(el, text) {
+      clearInterval(typeInterval);
+      el.textContent = "";
+      let i = 0;
+      typeInterval = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(typeInterval);
+      }, 18);
+    }
+
+    function animatePlacard(text) {
+      const noteTextEl = document.getElementById("finalNoteText");
+      clearInterval(noteTypeInterval);
+      noteTextEl.textContent = "";
+      let i = 0;
+      noteTypeInterval = setInterval(() => {
+        noteTextEl.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(noteTypeInterval);
+      }, 26);
+    }
+
+    function startCandleSequence() {
+      const candleStage = document.getElementById("candleStage");
+      const finalNoteCard = document.getElementById("finalNoteCard");
+      if (!candleStage) return;
+
+      clearTimeout(snuffTimer);
+      clearInterval(noteTypeInterval);
+      candleStage.classList.remove("snuffed");
+      finalNoteCard.classList.remove("show");
+      document.getElementById("finalNoteText").textContent = "";
+
+      snuffTimer = setTimeout(() => {
+        candleStage.classList.add("snuffed");
+        finalNoteCard.classList.add("show");
+        animatePlacard(placardFinalText);
+        rainEmojis(["💨", "✨", "🍀"], 10, true);
+      }, 2400);
+    }
+
+    function goNext() {
+      step++;
+      clearTimeout(snuffTimer);
+
+      const mainCard = document.getElementById("mainCard");
+      const stage = document.getElementById("stage");
+      const stageContent = document.getElementById("stageContent");
+      const tagEl = document.getElementById("stepTag");
+      const textEl = document.getElementById("messageText");
+      const messageCard = document.getElementById("messageCard");
+      const actionBtn = document.getElementById("actionBtn");
+      const mirrorChoices = document.getElementById("mirrorChoices");
+      const wishSection = document.getElementById("wishSection");
+      const wishStatus = document.getElementById("wishStatus");
+      const replySection = document.getElementById("replySection");
+      const finalNoteCard = document.getElementById("finalNoteCard");
+
+      if (step >= flow.length) {
+        step = 0;
+        wishStatus.textContent = "";
+      }
+
+      const item = flow[step];
+
+      document.body.className = item.mood;
+      mainCard.style.setProperty("--led-color", item.accent);
+      stage.style.setProperty("--ring-color", item.accent);
+      messageCard.style.borderLeftColor = item.accent;
+      tagEl.style.color = item.accent;
+
+      tagEl.textContent = item.tag;
+      animateText(textEl, item.text);
+
+      if (item.icon === "mirror") {
+        stageContent.innerHTML = `
+          <div class="mirror-visual glow" id="mirrorBox">
+            <span class="crack-mark">💔</span>
+          </div>
+        `;
+        mirrorChoices.style.display = "flex";
+        wishSection.style.display = "block";
+        replySection.style.display = "block";
+        finalNoteCard.classList.remove("show");
+        actionBtn.style.display = "block";
+        actionBtn.textContent = "Candle 🕯️ →";
+      } else if (item.icon === "candle") {
+        stageContent.innerHTML = `
+          <div class="candle-stage" id="candleStage">
+            <div class="smoke-cloud" id="smokeCloud">
+              <div class="smoke-puff">💨</div>
+              <div class="smoke-words">Good luck • I can do only this much for you • Wish you Happy Birthday • Be safe</div>
+            </div>
+            <div class="candle-glow"></div>
+            <div class="candle-flame"></div>
+            <div class="candle-wick"></div>
+            <div class="candle-wax"></div>
+          </div>
+        `;
+        mirrorChoices.style.display = "none";
+        wishSection.style.display = "none";
+        replySection.style.display = "none";
+        actionBtn.style.display = "block";
+        actionBtn.textContent = "Start Again ↻";
+        startCandleSequence();
+      } else {
+        stageContent.innerHTML = `<div class="moving-badge">${item.icon}</div>`;
+        mirrorChoices.style.display = "none";
+        wishSection.style.display = "none";
+        replySection.style.display = "none";
+        finalNoteCard.classList.remove("show");
+        actionBtn.style.display = "block";
+        actionBtn.textContent = step === flow.length - 2 ? "Go to Mirror 🪞" : "Next →";
+      }
+    }
+
+    function pickMirror(choice) {
+      const mainCard = document.getElementById("mainCard");
+      const stage = document.getElementById("stage");
+      const mirrorBox = document.getElementById("mirrorBox");
+      const textEl = document.getElementById("messageText");
+      const messageCard = document.getElementById("messageCard");
+      const tagEl = document.getElementById("stepTag");
+      if (!mirrorBox) return;
+
+      if (choice === "yes") {
+        document.body.className = "clear-state";
+        mainCard.style.setProperty("--led-color", "#ff6b9d");
+        stage.style.setProperty("--ring-color", "#ff6b9d");
+        messageCard.style.borderLeftColor = "#ff6b9d";
+        tagEl.style.color = "#ff6b9d";
+        mirrorBox.classList.remove("cracked", "glow");
+        mirrorBox.classList.add("glow-bright");
+        rainEmojis(["🌹", "❤️", "💖", "🌹", "💕", "🌸"], 28, false);
+        animateText(textEl, "Yes — clear mirror 🌹 Wishing you peace, great trips ahead, and a happy birthday, Drishti Chhetri.");
+      } else {
+        document.body.className = "broken-state";
+        mainCard.style.setProperty("--led-color", "#7bd88f");
+        stage.style.setProperty("--ring-color", "#7bd88f");
+        messageCard.style.borderLeftColor = "#7bd88f";
+        tagEl.style.color = "#7bd88f";
+        mirrorBox.classList.remove("glow", "glow-bright");
+        mirrorBox.classList.add("cracked");
+        rainEmojis(["🍀", "⭐", "✨", "🌟", "🍀"], 24, false);
+        animateText(textEl, "No — broken mirror. I’m sorry for my part. Good luck 🍀 for everything ahead, Drishti Chhetri — I wish you happiness and peace.");
+      }
+    }
+
+    function sendWish() {
+      const wishStatus = document.getElementById("wishStatus");
+      const wishBtn = document.getElementById("wishBtn");
+      wishStatus.textContent = "✨ May every wish you make come true. Happy Birthday, Drishti Chhetri!";
+      wishBtn.textContent = "🌟 Wish Sent — May It Come True";
+      rainEmojis(["✨", "⭐", "🌟"], 14, true);
+    }
+
+    function copyMessage() {
+      const input = document.getElementById("replyInput");
+      const status = document.getElementById("copyStatus");
+      const val = input.value.trim();
+      if (!val) {
+        status.textContent = "Write a short line first.";
+        return;
+      }
+      navigator.clipboard.writeText(val).then(() => {
+        status.textContent = "Copied! You can paste it anywhere.";
+      }).catch(() => {
+        status.textContent = "Select and copy the text manually.";
+      });
+    }
+  </script>
+</body>
+</html>
